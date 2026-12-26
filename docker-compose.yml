@@ -5,7 +5,7 @@ services:
     image: postgis/postgis:16-3.4
     environment:
       POSTGRES_USER: agrigeo
-      POSTGRES_PASSWORD: agrigeo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: agrigeo
     ports:
       - "5432:5432"
@@ -23,7 +23,7 @@ services:
       postgis:
         condition: service_healthy
     environment:
-      AGRIGEO_POSTGIS_DSN: postgresql://agrigeo:agrigeo@postgis:5432/agrigeo
+      AGRIGEO_POSTGIS_DSN: postgresql://agrigeo:${POSTGRES_PASSWORD}@postgis:5432/agrigeo
     ports:
       - "8000:8000"
     volumes:
@@ -33,6 +33,8 @@ services:
 
   dashboard:
     build: .
+    environment:
+      AGRIGEO_POSTGIS_DSN: postgresql://agrigeo:${POSTGRES_PASSWORD}@postgis:5432/agrigeo
     depends_on:
       - api
     ports:

@@ -82,5 +82,4 @@ paths:
 
 # Databases. PostGIS is optional; DuckDB-Spatial is the automatic fallback.
 database:
-  postgis_dsn: "postgresql://agrigeo:agrigeo@localhost:5432/agrigeo"
   duckdb_path: "data/processed/agrigeo.duckdb"

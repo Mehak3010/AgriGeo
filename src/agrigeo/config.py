@@ -7,6 +7,7 @@ against the repository root so the pipeline can be invoked from anywhere.
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -149,6 +150,7 @@ def _resolve_paths(raw: dict[str, Any]) -> dict[str, Any]:
     database = raw.get("database", {})
     if "duckdb_path" in database:
         database["duckdb_path"] = (REPO_ROOT / database["duckdb_path"]).resolve()
+    database["postgis_dsn"] = os.getenv("AGRIGEO_POSTGIS_DSN", "")
     return {"paths": resolved, "database": database}
 
 
