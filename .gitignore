@@ -1,0 +1,29 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Data (cached rasters, OSM extracts, processed artefacts) ----
+data/raw/**
+data/processed/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ---- Reports (generated at runtime, keep the folder, drop the outputs) ----
+reports/**
+!reports/.gitkeep
+
+# ---- Notebooks / OS cruft ----
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
