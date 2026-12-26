@@ -1,0 +1,46 @@
+# Local orchestration: PostGIS + FastAPI + Streamlit.
+# Everything is free / open source and runs on the free tiers or locally.
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: agrigeo
+      POSTGRES_PASSWORD: agrigeo
+      POSTGRES_DB: agrigeo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrigeo -d agrigeo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    depends_on:
+      postgis:
+        condition: service_healthy
+    environment:
+      AGRIGEO_POSTGIS_DSN: postgresql://agrigeo:agrigeo@postgis:5432/agrigeo
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    command: ["uvicorn", "agrigeo.api:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  dashboard:
+    build: .
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    command: ["streamlit", "run", "app/dashboard.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+
+volumes:
+  pgdata:
